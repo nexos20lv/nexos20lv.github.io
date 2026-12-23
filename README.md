@@ -186,14 +186,14 @@ npx wrangler secret put DISCORD_WEBHOOK_URL -c worker/wrangler.toml
 npx wrangler deploy -c worker/wrangler.toml
 ```
 
-Wrangler affiche l'URL publique du Worker (`https://portfolio-contact.<sous-domaine>.workers.dev`).
+Wrangler affiche l'URL publique du Worker. Pour ce projet, elle est déjà déployée : `https://portfolio-contact.nexos-dons.workers.dev`.
 
 **Côté site**
 
 Renseigne cette URL comme variable GitHub Actions :
 
 ```bash
-github variable set VITE_CONTACT_ENDPOINT --body "https://portfolio-contact.<sous-domaine>.workers.dev"
+gh variable set VITE_CONTACT_ENDPOINT --repo nexos20lv/nexos20lv.github.io --body "https://portfolio-contact.nexos-dons.workers.dev"
 ```
 
 Puis relance le déploiement (`git commit --allow-empty -m "redeploy" && git push`). En local, crée un fichier `.env` avec `VITE_CONTACT_ENDPOINT=...`.

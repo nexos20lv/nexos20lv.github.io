@@ -3,8 +3,9 @@
 export const PROFILE = {
   name: "Pierre Bouteman",
   alias: "NeXoS_20",
-  email: "contact.nexos20@gmail.com",
   github: "https://github.com/nexos20lv",
+  discord: "https://discord.com/users/1545915805374357536",
+  discordName: "NeXoS_20",
 };
 
 export const CATEGORIES = ["web", "desktop", "system", "hardware"];

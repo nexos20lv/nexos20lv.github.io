@@ -1,6 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Github, MessageCircle } from "lucide-react";
 import { PROFILE } from "../data.js";
-import CopyButton from "../components/CopyButton.jsx";
 
 export default function Contact({ t }) {
   return (
@@ -21,24 +20,38 @@ export default function Contact({ t }) {
           </h2>
           <p className="section-intro">{t.contact.intro}</p>
           <div className="hero-actions">
-            <CopyButton
-              value={PROFILE.email}
-              label={t.contact.copy}
-              copiedLabel={t.contact.copied}
+            <a
+              href={PROFILE.discord}
               className="btn btn-primary btn-lg"
-            />
-            <a href={`mailto:${PROFILE.email}`} className="btn btn-ghost btn-lg">
-              {t.contact.mail}
-              <ArrowUpRight size={15} aria-hidden="true" />
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              {t.contact.discord}
+            </a>
+            <a
+              href={PROFILE.github}
+              className="btn btn-ghost btn-lg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Github size={15} aria-hidden="true" />
+              {t.contact.github}
             </a>
           </div>
         </div>
         <div className="contact-side" data-reveal style={{ "--d": "140ms" }}>
           <div className="panel contact-panel">
             <div className="panel-pad contact-row">
-              <span className="eyebrow">{t.contact.emailLabel}</span>
-              <a href={`mailto:${PROFILE.email}`} className="contact-link mono">
-                {PROFILE.email}
+              <span className="eyebrow">{t.contact.discordLabel}</span>
+              <a
+                href={PROFILE.discord}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-link"
+              >
+                {PROFILE.discordName}
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
             <div className="panel-pad contact-row">

@@ -4,7 +4,7 @@ Portfolio personnel de **Pierre Bouteman** (`NeXoS_20`), développeur full-stack
 
 🌐 **En ligne : [btmpierre.me](https://btmpierre.me/)**  
 💻 **GitHub : [github.com/nexos20lv](https://github.com/nexos20lv)**  
-📩 **Contact : [contact.nexos20@gmail.com](mailto:contact.nexos20@gmail.com)**
+💬 **Contact : [Discord — NeXoS_20](https://discord.com/users/1545915805374357536)**
 
 ![Aperçu Open Graph du portfolio](public/og.png)
 
@@ -75,7 +75,7 @@ Aucun framework CSS, aucune image générée : le style est écrit à la main da
 │   ├── components/
 │   │   ├── Topbar.jsx  Brand.jsx  LangSwitch.jsx
 │   │   ├── ProjectCard.jsx  ProjectCover.jsx  ProjectModal.jsx
-│   │   ├── CopyButton.jsx  Footer.jsx
+│   │   ├── Footer.jsx
 │   └── sections/
 │       ├── Hero.jsx  Approach.jsx  Projects.jsx  Skills.jsx
 │       ├── Hardware.jsx  Experience.jsx  Contact.jsx

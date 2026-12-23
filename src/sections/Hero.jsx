@@ -1,4 +1,4 @@
-import { ArrowDownRight, Github, Mail } from "lucide-react";
+import { ArrowDownRight, Github, MessageCircle } from "lucide-react";
 import { PROFILE, STATS } from "../data.js";
 import { loc } from "../lib/utils.js";
 
@@ -29,8 +29,13 @@ export default function Hero({ t, lang }) {
             {t.hero.intro}
           </p>
           <div className="hero-actions hero-anim" style={{ "--d": "340ms" }}>
-            <a href="#contact" className="btn btn-primary btn-lg">
-              <Mail size={15} aria-hidden="true" />
+            <a
+              href={PROFILE.discord}
+              className="btn btn-primary btn-lg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle size={15} aria-hidden="true" />
               {t.hero.contact}
             </a>
             <a href="#projets" className="btn btn-ghost btn-lg">

@@ -36,6 +36,7 @@ jobs:
       - name: Build production site
         env:
           VITE_CONTACT_ENDPOINT: ${{ vars.VITE_CONTACT_ENDPOINT }}
+          VITE_CF_ANALYTICS_TOKEN: ${{ vars.VITE_CF_ANALYTICS_TOKEN }}
         run: npm run build
 
       - name: Verify build artifacts

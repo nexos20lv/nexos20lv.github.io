@@ -1,6 +1,7 @@
 import { ArrowUpRight, Github, MessageCircle } from "lucide-react";
 import { PROFILE } from "../data.js";
 import ContactForm from "../components/ContactForm.jsx";
+import CopyButton from "../components/CopyButton.jsx";
 
 export default function Contact({ t }) {
   return (
@@ -46,15 +47,25 @@ export default function Contact({ t }) {
           <div className="panel contact-panel">
             <div className="panel-pad contact-row">
               <span className="eyebrow">{t.contact.discordLabel}</span>
-              <a
-                href={PROFILE.discord}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-link"
-              >
-                {PROFILE.discordName}
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
+              <div className="contact-link-row">
+                <a
+                  href={PROFILE.discord}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-link"
+                >
+                  {PROFILE.discordName}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+                <CopyButton
+                  value={PROFILE.discordName}
+                  label={t.contact.copyDiscord}
+                  copiedLabel={t.contact.copiedDiscord}
+                  ariaLabel={t.contact.copyDiscord}
+                  className="btn btn-ghost btn-sm"
+                  showLabel={false}
+                />
+              </div>
             </div>
             <div className="panel-pad contact-row">
               <span className="eyebrow">{t.contact.socialLabel}</span>

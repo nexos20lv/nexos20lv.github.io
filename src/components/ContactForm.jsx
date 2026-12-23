@@ -1,5 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
+import Toast from "./Toast.jsx";
 
 // Endpoint du relais (Cloudflare Worker) fourni au build via VITE_CONTACT_ENDPOINT.
 // Aucun secret ni webhook Discord n'est présent dans le code front.
@@ -11,7 +12,17 @@ export default function ContactForm({ t }) {
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [errors, setErrors] = useState({});
   const [sendError, setSendError] = useState("");
+  const [toast, setToast] = useState("");
+  const toastTimer = useRef(null);
   const formRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
+
+  function showToast(message) {
+    setToast(message);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(""), 2800);
+  }
 
   function validate(values) {
     const next = {};
@@ -70,6 +81,7 @@ export default function ContactForm({ t }) {
       }
 
       setStatus("success");
+      showToast(t.form.toast);
       form.reset();
     } catch {
       setStatus("error");
@@ -79,27 +91,31 @@ export default function ContactForm({ t }) {
 
   if (status === "success") {
     return (
-      <div className="panel form-success" role="status" aria-live="polite">
-        <span className="form-success-mark" aria-hidden="true">
-          <Check size={18} />
-        </span>
-        <div>
-          <h3>{t.form.successTitle}</h3>
-          <p>{t.form.successText}</p>
-          <button
-            type="button"
-            className="text-btn"
-            onClick={() => setStatus("idle")}
-          >
-            {t.form.again}
-            <ArrowUpRight size={12} aria-hidden="true" />
-          </button>
+      <>
+        <div className="panel form-success" role="status" aria-live="polite">
+          <span className="form-success-mark" aria-hidden="true">
+            <Check size={18} />
+          </span>
+          <div>
+            <h3>{t.form.successTitle}</h3>
+            <p>{t.form.successText}</p>
+            <button
+              type="button"
+              className="text-btn"
+              onClick={() => setStatus("idle")}
+            >
+              {t.form.again}
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </button>
+          </div>
         </div>
-      </div>
+        <Toast message={toast} onClose={() => setToast("")} />
+      </>
     );
   }
 
   return (
+    <>
     <form
       className="contact-form panel"
       ref={formRef}
@@ -206,5 +222,7 @@ export default function ContactForm({ t }) {
         </div>
       </div>
     </form>
+    <Toast message={toast} onClose={() => setToast("")} />
+    </>
   );
 }

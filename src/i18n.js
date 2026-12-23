@@ -27,6 +27,7 @@ export const TEXT = {
       projects: "Voir les projets",
       github: "GitHub",
       available: "Disponible pour de nouvelles missions",
+      keysHint: "Navigation au clavier : flèches ↑ ↓",
       factsTitle: "EN BREF",
       facts: [
         ["Alias", "NeXoS_20"],
@@ -99,6 +100,8 @@ export const TEXT = {
       socialLabel: "GITHUB",
       statusLabel: "STATUT",
       statusValue: "Ouvert aux collaborations",
+      copyDiscord: "Copier le pseudo Discord",
+      copiedDiscord: "Pseudo copié",
     },
     form: {
       kicker: "FORMULAIRE",
@@ -122,6 +125,7 @@ export const TEXT = {
       sendError: "L’envoi a échoué. Réessayez ou passez par Discord.",
       tooMany: "Trop de messages envoyés. Patientez quelques minutes.",
       unavailable: "Le formulaire n’est pas encore activé. Passez par Discord.",
+      toast: "Message envoyé. Je réponds vite.",
       network: "Erreur réseau. Vérifiez votre connexion et réessayez.",
     },
     footer: {
@@ -158,6 +162,7 @@ export const TEXT = {
       projects: "View projects",
       github: "GitHub",
       available: "Available for new work",
+      keysHint: "Keyboard navigation: ↑ ↓ arrows",
       factsTitle: "AT A GLANCE",
       facts: [
         ["Alias", "NeXoS_20"],
@@ -230,6 +235,8 @@ export const TEXT = {
       socialLabel: "GITHUB",
       statusLabel: "STATUS",
       statusValue: "Open to collaboration",
+      copyDiscord: "Copy Discord username",
+      copiedDiscord: "Username copied",
     },
     form: {
       kicker: "FORM",
@@ -253,6 +260,7 @@ export const TEXT = {
       sendError: "Sending failed. Try again or use Discord.",
       tooMany: "Too many messages sent. Wait a few minutes.",
       unavailable: "The form is not enabled yet. Reach out on Discord instead.",
+      toast: "Message sent. I will reply soon.",
       network: "Network error. Check your connection and try again.",
     },
     footer: {

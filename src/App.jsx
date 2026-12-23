@@ -1,4 +1,4 @@
-import { useLang, useReveal, useScrollProgress } from "./lib/hooks.js";
+import { useLang, useReveal, useScrollProgress, useSectionKeys } from "./lib/hooks.js";
 import { TEXT } from "./i18n.js";
 import Topbar from "./components/Topbar.jsx";
 import Footer from "./components/Footer.jsx";
@@ -16,6 +16,7 @@ export default function App() {
   const progress = useScrollProgress();
 
   useReveal([lang]);
+  useSectionKeys();
 
   return (
     <div id="top" className="app">

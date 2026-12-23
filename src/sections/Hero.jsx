@@ -57,6 +57,11 @@ export default function Hero({ t, lang }) {
             <span className="dot" aria-hidden="true" />
             {t.hero.available}
           </p>
+          <p className="hero-keys hero-anim" style={{ "--d": "460ms" }}>
+            <kbd>↑</kbd>
+            <kbd>↓</kbd>
+            <span>{t.hero.keysHint}</span>
+          </p>
         </div>
 
         <aside

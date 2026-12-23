@@ -26,7 +26,8 @@ Portfolio personnel de **Pierre Bouteman** (`NeXoS_20`), développeur full-stack
 
 ## Fonctionnalités
 
-- **Bilingue FR / EN** : bascule instantanée, langue mémorisée dans le navigateur.
+- **Bilingue FR / EN** : langue du navigateur détectée au premier passage, bascule instantanée, langue mémorisée (`localStorage` et paramètre `?lang=fr|en`).
+- **Navigation clavier** : flèches `↑` `↓` pour passer d'une section à l'autre.
 - **15 projets** : carte, technologies, étoiles GitHub, liens dépôt / site et fiche détail en modale.
 - **Filtres** : par catégorie (Web, Bureau, Système, Hardware) et par technologie au clic sur un chip.
 - **Sections** : Hero, Approche, Projets, Compétences, Matériel, Expérience, Contact.
@@ -201,6 +202,20 @@ Puis relance le déploiement (`git commit --allow-empty -m "redeploy" && git pus
 Si la variable est vide, le formulaire reste affiché mais répond « formulaire non activé, passez par Discord ».
 
 Le formulaire inclut une validation côté client (nom, email valide, message de 10 caractères minimum), un champ anti-spam caché et des états envoi / succès / erreur.
+
+### Langue
+
+La langue est choisie dans cet ordre : paramètre d'URL `?lang=fr` ou `?lang=en`, langue sauvegardée, puis langue du navigateur (`navigator.languages`). Le choix est mémorisé. Les liens `?lang=fr` et `?lang=en` sont déclarés dans le sitemap et les balises `hreflang` de `index.html`.
+
+### Statistiques de visite (Cloudflare Web Analytics)
+
+Sans cookies et sans bannière. Dans le tableau de bord Cloudflare : Web Analytics → Ajouter un site → `btmpierre.me`, puis copier le token.
+
+```bash
+gh variable set VITE_CF_ANALYTICS_TOKEN --repo nexos20lv/nexos20lv.github.io --body "<token>"
+```
+
+Le script n'est chargé que si la variable est définie. Relance le déploiement ensuite.
 
 ### SEO et partage
 

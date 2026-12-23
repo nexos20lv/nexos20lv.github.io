@@ -1,0 +1,9 @@
+name = "portfolio-contact"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://btmpierre.me,http://127.0.0.1:5173"
+
+# Le secret DISCORD_WEBHOOK_URL ne doit PAS être écrit ici.
+# Ajoute-le avec : npx wrangler secret put DISCORD_WEBHOOK_URL -c worker/wrangler.toml

@@ -56,6 +56,9 @@ Aucun framework CSS, aucune image générée : le style est écrit à la main da
 ```text
 .
 ├── .github/workflows/deploy-pages.yml   # build + déploiement GitHub Pages
+├── worker/
+│   ├── index.js                         # relais formulaire → Discord (secret côté serveur)
+│   └── wrangler.toml
 ├── public/
 │   ├── CNAME                            # domaine personnalisé (btmpierre.me)
 │   ├── favicon.svg
@@ -158,18 +161,46 @@ Les textes d'interface sont dans `src/i18n.js`. Chaque clé existe en `fr` et en
 - `EXPERIENCE` : cartes d'expérience.
 - `STATS` : chiffres du panneau du hero.
 
-### Formulaire de contact
+### Formulaire de contact → Discord (via Cloudflare Worker)
 
-Le formulaire (nom, email, message) envoie un `POST` JSON à l'endpoint défini par la variable d'environnement `VITE_CONTACT_ENDPOINT` au moment du build. Sans configuration, il utilise [FormSubmit](https://formsubmit.co/) (`https://formsubmit.co/ajax/<email>`).
+Le formulaire (nom, email, message) n'envoie rien directement à Discord : il poste en JSON vers un petit **Cloudflare Worker** (`worker/index.js`) qui garde le webhook Discord dans un secret côté serveur. Aucun secret n'est présent dans le dépôt ni dans le bundle JavaScript.
 
-- Au premier envoi, FormSubmit demande une confirmation par email à l'adresse configurée.
-- Pour changer de service (Web3Forms, Formspree, ton propre Worker), crée un fichier `.env` :
+**Sécurité du Worker**
+- Secret `DISCORD_WEBHOOK_URL` stocké avec `wrangler secret put` (jamais commité).
+- Origine autorisée : `https://btmpierre.me` (et `http://127.0.0.1:5173` en dev), configurable via `ALLOWED_ORIGINS`.
+- Validation stricte des champs (longueur nom, format email, taille du message).
+- Limite de taille du corps (8 Ko), honeypot, limite de 5 messages par 10 minutes et par IP.
+- `allowed_mentions: { parse: [] }` : le message ne peut pas pinger le serveur Discord.
+- Le contenu du message n'est jamais journalisé.
+
+**Déploiement du Worker**
 
 ```bash
-VITE_CONTACT_ENDPOINT=https://mon-endpoint.example/contact
+# 1. Connexion Cloudflare (ouvre le navigateur)
+npx wrangler login
+
+# 2. Enregistrer le webhook Discord (Discord > Paramètres du salon > Intégrations > Webhooks)
+npx wrangler secret put DISCORD_WEBHOOK_URL -c worker/wrangler.toml
+
+# 3. Déployer
+npx wrangler deploy -c worker/wrangler.toml
 ```
 
-- Le formulaire inclut une validation côté client (nom, email valide, message de 10 caractères minimum), un champ anti-spam caché (honeypot) et des états envoi / succès / erreur.
+Wrangler affiche l'URL publique du Worker (`https://portfolio-contact.<sous-domaine>.workers.dev`).
+
+**Côté site**
+
+Renseigne cette URL comme variable GitHub Actions :
+
+```bash
+github variable set VITE_CONTACT_ENDPOINT --body "https://portfolio-contact.<sous-domaine>.workers.dev"
+```
+
+Puis relance le déploiement (`git commit --allow-empty -m "redeploy" && git push`). En local, crée un fichier `.env` avec `VITE_CONTACT_ENDPOINT=...`.
+
+Si la variable est vide, le formulaire reste affiché mais répond « formulaire non activé, passez par Discord ».
+
+Le formulaire inclut une validation côté client (nom, email valide, message de 10 caractères minimum), un champ anti-spam caché et des états envoi / succès / erreur.
 
 ### SEO et partage
 

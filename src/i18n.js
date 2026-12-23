@@ -120,6 +120,8 @@ export const TEXT = {
       emailInvalid: "Entrez une adresse email valide.",
       messageShort: "Le message doit contenir au moins 10 caractères.",
       sendError: "L’envoi a échoué. Réessayez ou passez par Discord.",
+      tooMany: "Trop de messages envoyés. Patientez quelques minutes.",
+      unavailable: "Le formulaire n’est pas encore activé. Passez par Discord.",
       network: "Erreur réseau. Vérifiez votre connexion et réessayez.",
     },
     footer: {
@@ -249,6 +251,8 @@ export const TEXT = {
       emailInvalid: "Enter a valid email address.",
       messageShort: "The message must be at least 10 characters long.",
       sendError: "Sending failed. Try again or use Discord.",
+      tooMany: "Too many messages sent. Wait a few minutes.",
+      unavailable: "The form is not enabled yet. Reach out on Discord instead.",
       network: "Network error. Check your connection and try again.",
     },
     footer: {

@@ -34,6 +34,8 @@ jobs:
         run: npm ci
 
       - name: Build production site
+        env:
+          VITE_CONTACT_ENDPOINT: ${{ vars.VITE_CONTACT_ENDPOINT }}
         run: npm run build
 
       - name: Verify build artifacts

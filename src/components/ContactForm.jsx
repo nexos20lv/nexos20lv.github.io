@@ -1,10 +1,9 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 
-// Endpoint configurable au build (voir README). Par défaut : FormSubmit AJAX.
-const CONTACT_ENDPOINT =
-  import.meta.env.VITE_CONTACT_ENDPOINT ||
-  "https://formsubmit.co/ajax/contact.nexos20@gmail.com";
+// Endpoint du relais (Cloudflare Worker) fourni au build via VITE_CONTACT_ENDPOINT.
+// Aucun secret ni webhook Discord n'est présent dans le code front.
+const CONTACT_ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT || "").trim();
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -38,6 +37,12 @@ export default function ContactForm({ t }) {
     setSendError("");
     if (Object.keys(nextErrors).length > 0) return;
 
+    if (!CONTACT_ENDPOINT) {
+      setStatus("error");
+      setSendError(t.form.unavailable);
+      return;
+    }
+
     setStatus("sending");
 
     if (values.website) {
@@ -54,15 +59,13 @@ export default function ContactForm({ t }) {
           name: values.name.trim(),
           email: values.email.trim(),
           message: values.message.trim(),
-          _subject: `Portfolio — message de ${values.name.trim()}`,
-          _template: "table",
-          _captcha: "false",
+          website: values.website,
         }),
       });
 
       if (!res.ok) {
         setStatus("error");
-        setSendError(t.form.sendError);
+        setSendError(res.status === 429 ? t.form.tooMany : t.form.sendError);
         return;
       }
 

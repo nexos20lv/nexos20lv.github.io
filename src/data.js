@@ -345,8 +345,8 @@ export const HARDWARE = [
     label: { fr: "Station de travail", en: "Workstation" },
     title: { fr: "PC principal", en: "Main PC" },
     lines: {
-      fr: ["Développement web, bureau et jeux", "Télémétrie CPU, RAM et batterie remontée dans Home Assistant"],
-      en: ["Web, desktop and game development", "CPU, RAM and battery telemetry reported to Home Assistant"],
+      fr: ["Développement web, bureau et jeux", "Windows et VS Code au quotidien"],
+      en: ["Web, desktop and game development", "Windows and VS Code every day"],
     },
     tags: ["Windows", "VS Code", "Electron"],
   },

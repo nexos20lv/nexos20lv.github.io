@@ -75,7 +75,7 @@ Aucun framework CSS, aucune image générée : le style est écrit à la main da
 │   ├── components/
 │   │   ├── Topbar.jsx  Brand.jsx  LangSwitch.jsx
 │   │   ├── ProjectCard.jsx  ProjectCover.jsx  ProjectModal.jsx
-│   │   ├── Footer.jsx
+│   │   ├── ContactForm.jsx  Footer.jsx
 │   └── sections/
 │       ├── Hero.jsx  Approach.jsx  Projects.jsx  Skills.jsx
 │       ├── Hardware.jsx  Experience.jsx  Contact.jsx
@@ -157,6 +157,19 @@ Les textes d'interface sont dans `src/i18n.js`. Chaque clé existe en `fr` et en
 - `SKILL_GROUPS` : groupes de compétences.
 - `EXPERIENCE` : cartes d'expérience.
 - `STATS` : chiffres du panneau du hero.
+
+### Formulaire de contact
+
+Le formulaire (nom, email, message) envoie un `POST` JSON à l'endpoint défini par la variable d'environnement `VITE_CONTACT_ENDPOINT` au moment du build. Sans configuration, il utilise [FormSubmit](https://formsubmit.co/) (`https://formsubmit.co/ajax/<email>`).
+
+- Au premier envoi, FormSubmit demande une confirmation par email à l'adresse configurée.
+- Pour changer de service (Web3Forms, Formspree, ton propre Worker), crée un fichier `.env` :
+
+```bash
+VITE_CONTACT_ENDPOINT=https://mon-endpoint.example/contact
+```
+
+- Le formulaire inclut une validation côté client (nom, email valide, message de 10 caractères minimum), un champ anti-spam caché (honeypot) et des états envoi / succès / erreur.
 
 ### SEO et partage
 

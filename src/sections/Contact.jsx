@@ -1,5 +1,6 @@
 import { ArrowUpRight, Github, MessageCircle } from "lucide-react";
 import { PROFILE } from "../data.js";
+import ContactForm from "../components/ContactForm.jsx";
 
 export default function Contact({ t }) {
   return (
@@ -39,6 +40,7 @@ export default function Contact({ t }) {
               {t.contact.github}
             </a>
           </div>
+          <ContactForm t={t} />
         </div>
         <div className="contact-side" data-reveal style={{ "--d": "140ms" }}>
           <div className="panel contact-panel">

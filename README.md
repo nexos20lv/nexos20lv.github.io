@@ -188,7 +188,7 @@ Brutalisme tactile + grille suisse, thème sombre unique, sans dégradé ni flou
 - Accent violet réservé à l'état actif, au focus et à la progression.
 - Points de rupture : 1120, 900, 760, 640 et 560 px.
 
-Fichier de référence complet : `design.MD`.
+Les tokens et classes sont définis dans `src/styles.css`.
 
 ---
 

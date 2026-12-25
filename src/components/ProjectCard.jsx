@@ -13,10 +13,17 @@ export default function ProjectCard({
 }) {
   const name = loc(project.name, lang);
   return (
-    <article className="project-card" data-reveal style={{ "--d": `${delay}ms` }}>
+    <article
+      className={`project-card${project.featured ? " project-card--featured" : ""}`}
+      data-reveal
+      style={{ "--d": `${delay}ms` }}
+    >
       <ProjectCover project={project} lang={lang} t={t} />
       <header className="project-card-head">
         <span className="mono-index">P—{project.num}</span>
+        {project.featured ? (
+          <span className="project-featured">★ {t.projects.featured}</span>
+        ) : null}
         <span className="project-badge">{loc(project.badge, lang)}</span>
       </header>
       <div className="project-card-main">

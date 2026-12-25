@@ -9,15 +9,18 @@ export default function Projects({ t, lang }) {
   const [tech, setTech] = useState(null);
   const [activeProject, setActiveProject] = useState(null);
 
-  const filtered = useMemo(
-    () =>
-      PROJECTS.filter(
-        (p) =>
-          (filter === "all" || p.categories.includes(filter)) &&
-          (!tech || p.stack.includes(tech))
-      ),
-    [filter, tech]
-  );
+  const filtered = useMemo(() => {
+    const list = PROJECTS.filter(
+      (p) =>
+        (filter === "all" || p.categories.includes(filter)) &&
+        (!tech || p.stack.includes(tech))
+    );
+    // Projets à la une en tête quand aucun filtre n'est actif.
+    if (filter === "all" && !tech) {
+      return [...list].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+    }
+    return list;
+  }, [filter, tech]);
 
   function toggleTech(name) {
     setTech((prev) => (prev === name ? null : name));

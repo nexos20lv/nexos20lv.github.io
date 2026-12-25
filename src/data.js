@@ -34,6 +34,7 @@ export const PROJECTS = [
     name: "Home Assistant Desktop",
     badge: { fr: "Application bureau", en: "Desktop app" },
     categories: ["desktop"],
+    featured: true,
     stars: 51,
     stack: ["Electron", "JavaScript", "Home Assistant", "REST API"],
     desc: {
@@ -52,6 +53,7 @@ export const PROJECTS = [
     name: "NOYAU",
     badge: { fr: "Console de développement", en: "Developer console" },
     categories: ["web", "system"],
+    featured: true,
     stars: 1,
     stack: ["React", "Node.js", "SQLite", "Docker", "REST API"],
     desc: {
@@ -70,6 +72,7 @@ export const PROJECTS = [
     name: "NxsBotDeployDash",
     badge: { fr: "Plateforme full-stack", en: "Full-stack platform" },
     categories: ["web", "system"],
+    featured: true,
     stack: ["React", "Node.js", "Express", "Python", "WebSockets", "PM2"],
     desc: {
       fr: "Panneau d’hébergement et de supervision de bots Node.js et Python, en temps réel via WebSockets.",
@@ -87,6 +90,7 @@ export const PROJECTS = [
     name: { fr: "POV — Afficheur holographique", en: "POV — Holographic display" },
     badge: { fr: "Hardware & embarqué", en: "Hardware & embedded" },
     categories: ["hardware"],
+    featured: true,
     stack: ["Raspberry Pi", "Python", "Effet Hall", "Impression 3D", "CAO"],
     desc: {
       fr: "Afficheur rotatif à hélice LED qui projette des visuels dans l’air par persistance rétinienne.",

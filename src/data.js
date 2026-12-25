@@ -62,7 +62,6 @@ export const PROJECTS = [
       fr: "Application auto-hébergée en Node.js et SQLite (mode WAL). Elle réunit les projets, un tableau de tâches, des notes Markdown, des clés API, des webhooks et un journal d’audit. Une API REST permet aux agents IA de piloter la console. Distribuée en image Docker.",
       en: "Self-hosted Node.js and SQLite (WAL) application. It gathers projects, a task board, Markdown notes, API keys, webhooks and an audit log. A REST API lets AI agents drive the console. Shipped as a Docker image.",
     },
-    image: "/projects/noyau.png",
     github: "https://github.com/nexos20lv/noyau",
   },
   {
@@ -113,7 +112,6 @@ export const PROJECTS = [
       fr: "Gestionnaire LVM interactif pour Debian et Ubuntu. Écrit en Python avec Textual : souris prise en charge, modes clair et sombre, boîtes de dialogue. Le déploiement passe par un script auto-extractible en une seule ligne.",
       en: "Interactive LVM manager for Debian and Ubuntu. Written in Python with Textual: mouse support, light and dark modes, modal dialogs. Deployment uses a single-line self-extracting script.",
     },
-    image: "/projects/lvm.png",
     github: "https://github.com/nexos20lv/lvm-manager-tui",
   },
   {

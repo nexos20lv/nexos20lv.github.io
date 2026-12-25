@@ -31,7 +31,7 @@ Portfolio personnel de **Pierre Bouteman** (`NeXoS_20`), développeur full-stack
 - **15 projets** : carte, technologies, étoiles GitHub, liens dépôt / site et fiche détail en modale.
 - **Filtres** : par catégorie (Web, Bureau, Système, Hardware) et par technologie au clic sur un chip.
 - **Sections** : Hero, Approche, Projets, Compétences, Matériel, Expérience, Contact.
-- **Visuels** : vraies captures pour NOYAU et LVM Manager Pro, tuiles typographiques quadrillées pour les autres projets.
+- **Visuels** : tuiles typographiques quadrillées pour tous les projets (aucune capture).
 - **Animations sobres** : entrée du hero, apparition au scroll, barre de progression de lecture, survols, modale.
 - **SEO** : `robots.txt`, `sitemap.xml`, `canonical`, Open Graph / Twitter, données structurées JSON-LD `Person` avec les projets.
 - **Accessibilité** : navigation clavier, focus visible, modale avec piège de focus et fermeture sur `Échap`, `prefers-reduced-motion`.
@@ -66,7 +66,7 @@ Aucun framework CSS, aucune image générée : le style est écrit à la main da
 │   ├── og.png                           # image Open Graph 1200 × 630
 │   ├── robots.txt
 │   ├── sitemap.xml
-│   └── projects/                        # captures réelles des projets
+│   └── projects/                        # (vide) emplacement optionnel pour des captures
 ├── src/
 │   ├── main.jsx                         # point d'entrée, polices, styles
 │   ├── App.jsx                          # assemble les sections

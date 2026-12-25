@@ -343,10 +343,10 @@ export const HARDWARE = [
     label: { fr: "Station de travail", en: "Workstation" },
     title: { fr: "PC principal", en: "Main PC" },
     lines: {
-      fr: ["Développement web, bureau et jeux", "Windows et VS Code au quotidien"],
-      en: ["Web, desktop and game development", "Windows and VS Code every day"],
+      fr: ["Développement web, bureau et jeux", "Linux et VS Code au quotidien"],
+      en: ["Web, desktop and game development", "Linux and VS Code every day"],
     },
-    tags: ["Windows", "VS Code", "Electron"],
+    tags: ["Linux", "VS Code", "Electron"],
   },
   {
     id: "homelab",
